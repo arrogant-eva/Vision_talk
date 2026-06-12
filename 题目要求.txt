@@ -8,7 +8,7 @@
 
 
 分析：
-如果你是小白，先不要急着写代码。这个题目本质上是在做一个简化版的：
+这个题目本质上是在做一个简化版的：
 ChatGPT 语音助手
 Gemini Live
 豆包实时对话
@@ -110,13 +110,8 @@ MVP版本
 这样已经满足题目要求了。
 
 三、技术选型
-
-如果你会：
-
 Vue
 FastAPI
-
-那么非常适合。
 
 前端
 
@@ -152,7 +147,6 @@ base64
 Audio()
 
 或者
-
 SpeechSynthesis
 后端
 
@@ -165,7 +159,7 @@ POST /vision
 接收音频
 POST /speech
 调用AI模型
-OpenAI API
+OpenAI API  （成本昂贵）
 
 或者
 
