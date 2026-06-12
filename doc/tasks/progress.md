@@ -9,10 +9,10 @@
 
 ## 前端
 
-- [ ] 前端项目初始化（`frontend-init.md`）
-- [ ] 摄像头模块（`frontend-camera.md`）
-- [ ] 语音模块（`frontend-speech.md`）
-- [ ] 对话管理模块（`frontend-chat.md`）
+- [x] 前端项目初始化（`frontend-init.md`）
+- [x] 摄像头模块（`frontend-camera.md`）
+- [x] 语音模块（`frontend-speech.md`）
+- [x] 对话管理模块（`frontend-chat.md`）
 
 ## 集成
 
