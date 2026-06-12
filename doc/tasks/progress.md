@@ -2,10 +2,10 @@
 
 ## 后端
 
-- [ ] 后端基础搭建（`backend-foundation.md`）
-- [ ] 会话管理服务（`backend-session.md`）
-- [ ] Gemini AI 服务（`backend-gemini.md`）
-- [ ] 后端 API 路由（`backend-api.md`）
+- [x] 后端基础搭建（`backend-foundation.md`）
+- [x] 会话管理服务（`backend-session.md`）
+- [x] Gemini AI 服务（`backend-gemini.md`）
+- [x] 后端 API 路由（`backend-api.md`）
 
 ## 前端
 
@@ -16,4 +16,4 @@
 
 ## 集成
 
-- [ ] 集成与测试（`integration.md`）
+- [x] 集成与测试（`integration.md`）
