@@ -1,0 +1,31 @@
+# 对话管理模块
+
+- [ ] 实现 `src/composables/useChat.ts`：
+  - `initSession()`：调用后端创建新 Session
+  - `startConversation()`：请求权限，启动摄像头 + 语音识别
+  - `endConversation()`：停止摄像头 + 语音识别 + 播报
+  - `clearHistory()`：调后端清空 + 本地清空消息列表 + 重新 initSession
+  - 静默检测：1.5s 无新语音 → 触发 triggerChat
+  - `triggerChat(text)`：组装请求（截图+文字），调后端，追加消息列表，触发 TTS
+  - 状态管理：messages、sessionId、aiStatus、conversationStatus
+- [ ] 实现 `src/components/MessageList.vue`：
+  - 消息列表渲染，自动滚动到底部
+  - 空状态提示
+- [ ] 实现 `src/components/MessageItem.vue`：
+  - 用户消息右对齐（含缩略图）
+  - AI 消息左对齐
+- [ ] 实现 `src/components/StatusBar.vue`：
+  - 摄像头状态 Tag、麦克风状态 Tag、AI 响应状态 Tag
+  - 状态颜色映射
+- [ ] 实现 `src/components/ControlBar.vue`：
+  - 开始/结束对话按钮
+  - 清空对话按钮（对话中禁用）
+  - TTS 开关
+- [ ] 实现 `src/App.vue`：
+  - 组合所有子组件
+  - 布局：左栏（摄像头+状态+控制） + 右栏（消息+字幕）
+- [ ] 测试：
+  - 静默检测 1.5s 触发
+  - triggerChat 正确组装请求
+  - API 错误时 aiStatus 变更
+  - 清空历史正确重置

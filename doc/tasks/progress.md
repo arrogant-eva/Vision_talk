@@ -1,0 +1,19 @@
+# 总体进度
+
+## 后端
+
+- [ ] 后端基础搭建（`backend-foundation.md`）
+- [ ] 会话管理服务（`backend-session.md`）
+- [ ] Gemini AI 服务（`backend-gemini.md`）
+- [ ] 后端 API 路由（`backend-api.md`）
+
+## 前端
+
+- [ ] 前端项目初始化（`frontend-init.md`）
+- [ ] 摄像头模块（`frontend-camera.md`）
+- [ ] 语音模块（`frontend-speech.md`）
+- [ ] 对话管理模块（`frontend-chat.md`）
+
+## 集成
+
+- [ ] 集成与测试（`integration.md`）
