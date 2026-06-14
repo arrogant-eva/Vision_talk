@@ -128,6 +128,10 @@ npm run dev
 https://www.bilibili.com/video/BV18vJA6yE2x/
 ```
 
+### 设计文档（实现复盘）
+
+[`doc/retrospective.md`](doc/retrospective.md) — 项目实现复盘文档，详细对比了规划与实际的用户故事落地情况，以及成本控制策略的考量与取舍。
+
 ## 使用指南
 
 1. **开始对话** — 点击"开始对话"，浏览器会请求摄像头和麦克风权限，允许后自动开启
