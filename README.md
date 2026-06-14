@@ -42,7 +42,7 @@ vision-talk/
 │       │   └── TextInput.vue     # 文字输入框
 │       ├── composables/
 │       │   ├── useCamera.ts      # 摄像头管理 + 定时截图
-│       │   ├── useSpeech.ts      # 语音识别 + 语音合成
+│       │   ├── useSpeech.ts      # 语音识别 + 语音合成（TTS开关/语音切换）
 │       │   └── useChat.ts        # 对话逻辑 + 静默检测
 │       ├── types/index.ts        # TypeScript 类型定义
 │       └── config/index.ts       # 前端配置
@@ -72,6 +72,7 @@ vision-talk/
     ├── high-level-design.md      # 概要设计
     ├── detailed-design.md        # 详细设计
     ├── prompt.md                 # Vibe Coding Prompt
+    ├── retrospective.md          # 实现复盘
     └── tasks/                    # 任务划分与进度
 ```
 
@@ -271,6 +272,7 @@ npx vue-tsc --noEmit
 - [`doc/proposal.md`](doc/proposal.md) — 需求文档
 - [`doc/high-level-design.md`](doc/high-level-design.md) — 概要设计
 - [`doc/detailed-design.md`](doc/detailed-design.md) — 详细设计（接口签名、数据流、组件树）
+- [`doc/retrospective.md`](doc/retrospective.md) — 实现复盘（用户故事落地与成本控制分析）
 
 ## 浏览器兼容性
 
