@@ -124,6 +124,10 @@ npm run dev
 
 [点击查看功能演示](https://www.bilibili.com/video/BV18vJA6yE2x/)
 
+```text
+https://www.bilibili.com/video/BV18vJA6yE2x/
+```
+
 ## 使用指南
 
 1. **开始对话** — 点击"开始对话"，浏览器会请求摄像头和麦克风权限，允许后自动开启
