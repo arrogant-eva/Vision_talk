@@ -98,12 +98,11 @@ export function useChat() {
     const image = getLatestFrame()
     aiStatus.value = 'thinking'
 
-    // 追加用户消息
+    // 追加用户消息（图片仅在后台发送，不展示在聊天框）
     const userMsg: Message = {
       id: generateMessageId(),
       role: 'user',
       text: userText,
-      image: image || undefined,
       timestamp: Date.now(),
     }
     messages.value = [...messages.value, userMsg]

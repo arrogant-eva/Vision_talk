@@ -14,10 +14,13 @@
         <ControlBar
           :is-conversing="conversationStatus === 'conversing'"
           :tts-enabled="ttsEnabled"
+          :voices="availableVoices"
+          :selected-voice="selectedVoiceURI"
           @start="handleStart"
           @end="handleEnd"
           @clear="handleClear"
           @toggle-tts="toggleTts"
+          @select-voice="selectVoice"
         />
       </div>
       <div class="right-panel">
@@ -58,10 +61,13 @@ const {
   interimText,
   isSpeaking,
   ttsEnabled,
+  availableVoices,
+  selectedVoiceURI,
   startListening,
   stopListening,
   getFinalAndReset,
   toggleTts,
+  selectVoice,
 } = useSpeech()
 
 const {

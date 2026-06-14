@@ -21,15 +21,34 @@
         size="small"
       />
     </div>
+    <div v-if="voices.length > 0" class="voice-row">
+      <span class="voice-label">语音切换</span>
+      <el-select
+        :model-value="selectedVoice"
+        @update:model-value="$emit('selectVoice', $event)"
+        size="small"
+        class="voice-select"
+      >
+        <el-option
+          v-for="v in voices"
+          :key="v.voiceURI"
+          :label="v.name"
+          :value="v.voiceURI"
+        />
+      </el-select>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import type { VoiceInfo } from '../types'
 
 defineProps<{
   isConversing: boolean
   ttsEnabled: boolean
+  voices: VoiceInfo[]
+  selectedVoice: string
 }>()
 
 defineEmits<{
@@ -37,6 +56,7 @@ defineEmits<{
   end: []
   clear: []
   toggleTts: []
+  selectVoice: [uri: string]
 }>()
 
 const loading = ref(false)
@@ -51,11 +71,27 @@ const loading = ref(false)
   flex-wrap: wrap;
 }
 
+.voice-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.voice-label {
+  font-size: 13px;
+  color: #606266;
+  white-space: nowrap;
+}
+
+.voice-select {
+  width: 160px;
+}
+
 .tts-switch {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-left: auto;
 }
 
 .tts-label {

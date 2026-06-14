@@ -7,8 +7,7 @@
       shape="circle"
     />
     <div class="bubble">
-      <img v-if="message.image" :src="message.image" class="msg-image" alt="截图" />
-      <p class="msg-text">{{ message.text }}</p>
+<p class="msg-text">{{ message.text }}</p>
     </div>
   </div>
 </template>
@@ -51,13 +50,6 @@ defineProps<{
 
 .user .bubble {
   background: #ecf5ff;
-}
-
-.msg-image {
-  max-width: 200px;
-  border-radius: 6px;
-  margin-bottom: 6px;
-  display: block;
 }
 
 .msg-text {

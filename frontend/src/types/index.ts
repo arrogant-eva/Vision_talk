@@ -43,3 +43,10 @@ export interface SessionResponse {
 export interface ApiError {
   detail: string
 }
+
+// TTS 语音信息
+export interface VoiceInfo {
+  name: string
+  voiceURI: string
+  lang: string
+}
