@@ -120,6 +120,10 @@ npm run dev
 
 > **注意：** 语音识别需要 localhost 或 HTTPS 环境。前端 Vite 已配置 proxy 将 `/api` 请求转发到后端 `localhost:8000`。
 
+### Demo 视频
+
+[点击查看功能演示](https://www.bilibili.com/video/BV18vJA6yE2x/)
+
 ## 使用指南
 
 1. **开始对话** — 点击"开始对话"，浏览器会请求摄像头和麦克风权限，允许后自动开启
