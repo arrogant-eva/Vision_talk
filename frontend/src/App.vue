@@ -22,7 +22,14 @@
       </div>
       <div class="right-panel">
         <MessageList :messages="messages" />
-        <CaptionBar :text="interimText" />
+        <div class="input-area">
+          <CaptionBar :text="interimText" />
+          <TextInput
+            v-if="conversationStatus === 'conversing'"
+            :disabled="aiStatus === 'thinking'"
+            @send="handleTextSend"
+          />
+        </div>
       </div>
     </div>
   </div>
@@ -38,6 +45,7 @@ import StatusBar from './components/StatusBar.vue'
 import ControlBar from './components/ControlBar.vue'
 import MessageList from './components/MessageList.vue'
 import CaptionBar from './components/CaptionBar.vue'
+import TextInput from './components/TextInput.vue'
 
 const {
   cameraStatus,
@@ -65,6 +73,7 @@ const {
   endConversation,
   clearHistory,
   handleSpeechResult,
+  triggerChat,
 } = useChat()
 
 const cameraPanelRef = ref()
@@ -123,6 +132,10 @@ function handleEnd(): void {
 async function handleClear(): Promise<void> {
   await clearHistory()
 }
+
+function handleTextSend(text: string): void {
+  triggerChat(text)
+}
 </script>
 
 <style scoped>
@@ -171,6 +184,11 @@ async function handleClear(): Promise<void> {
   border-radius: 8px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
   min-width: 0;
+}
+
+.input-area {
+  padding: 8px 16px 16px;
+  border-top: 1px solid #e4e7ed;
 }
 
 @media (max-width: 768px) {
