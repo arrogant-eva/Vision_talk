@@ -111,6 +111,9 @@ export function useSpeech() {
     }
     utterance.onend = () => {
       isSpeaking.value = false
+      // TTS 播报结束，清除期间可能误录的语音识别内容
+      finalText.value = ''
+      interimText.value = ''
     }
     utterance.onerror = () => {
       isSpeaking.value = false

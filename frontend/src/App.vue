@@ -48,6 +48,7 @@ const {
 const {
   micStatus,
   interimText,
+  isSpeaking,
   ttsEnabled,
   startListening,
   stopListening,
@@ -76,8 +77,9 @@ onMounted(() => {
 })
 
 // 监听静默检测 — 用 interimText 变化来重置静默计时器
+// AI 说话时 (isSpeaking) 忽略语音识别结果，防止 AI 声音被误录为用户输入
 watch(interimText, (val) => {
-  if (conversationStatus.value === 'conversing') {
+  if (conversationStatus.value === 'conversing' && !isSpeaking.value) {
     const finalText = getFinalAndReset()
     const textToCheck = finalText || val
     if (textToCheck) {
