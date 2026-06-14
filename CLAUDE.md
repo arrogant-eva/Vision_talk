@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 项目概览
 
-AI 视觉对话助手：前端通过摄像头和麦克风采集用户画面和语音，后端调用 Gemini 2.5 Flash API 进行多模态对话，AI 以语音形式回应。
+AI 视觉对话助手：前端通过摄像头和麦克风采集用户画面和语音（同时支持文字输入），后端调用 Gemini 2.5 Flash API 进行多模态对话，AI 以语音形式回应。
 
 **技术栈：** Vue3 + TypeScript + Element Plus（前端）/ Python FastAPI + Gemini API（后端，待实现）
 
@@ -61,15 +61,16 @@ ruff check backend/  # 代码风格
 ```
 App.vue
 ├── useCamera      摄像头管理（getUserMedia + Canvas 截图）
-├── useSpeech      语音识别（Web Speech API）+ 语音合成（TTS）
+├── useSpeech      语音识别（Web Speech API）+ 语音合成（TTS 开关/语音切换）
 └── useChat        对话逻辑（Session 管理 + 静默检测 + API 调用）
 ```
 
 **关键数据流：**
 1. 定时截图（2s/帧，640×360，JPEG 0.7）→ latestFrame（base64）
 2. 语音识别（continuous + zh-CN）→ interimText / finalText
-3. 静默 1.5s 检测 → 组装 {image + text} → POST /api/chat
-4. AI 响应 → messages 列表追加 → TTS 播报
+3. 文字输入 → 直接触发对话
+4. 静默 1.5s 检测 或 文字发送 → 组装 {image + text} → POST /api/chat
+5. AI 响应 → messages 列表追加 → TTS 播报（支持开关/语音切换）
 
 **composable 设计约定：** 状态在模块级别（module-level）用 `ref` 定义，`export function` 内返回，确保多个组件调用时共享同一份状态。
 
@@ -91,10 +92,11 @@ App.vue
 App.vue（布局：左栏 + 右栏）
 ├── CameraPanel.vue    视频预览 / 错误占位
 ├── StatusBar.vue      摄像头 / 麦克风 / AI 状态标签
-├── ControlBar.vue     开始/结束对话、清空、语音播报开关
+├── ControlBar.vue     开始/结束对话、清空、TTS开关、语音切换
 ├── MessageList.vue    对话历史（自动滚底）
-│   └── MessageItem.vue  消息气泡（用户右对齐+缩略图 / AI 左对齐）
-└── CaptionBar.vue     实时语音字幕 + 波纹动画
+│   └── MessageItem.vue  消息气泡（用户右对齐 / AI 左对齐）
+├── CaptionBar.vue     实时语音字幕 + 波纹动画
+└── TextInput.vue      文字输入框
 ```
 
 ## 设计文档
