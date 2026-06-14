@@ -1,4 +1,4 @@
-from core.gemini import llm_client
+from core.gemini import llm_client, SYSTEM_PROMPT
 from models.session import DialogueRound
 
 from service import session_service
@@ -28,10 +28,7 @@ def _build_messages(
     current_text: str,
     current_image: str,
 ) -> list[dict]:
-    messages: list[dict] = []
-
-    if history:
-        messages.append({"role": "system", "content": "你是AI视觉对话助手。"})
+    messages: list[dict] = [{"role": "system", "content": SYSTEM_PROMPT}]
 
     for round_ in history:
         user_content: list[dict] = [{"type": "text", "text": round_.user_text}]

@@ -109,32 +109,49 @@ export function useChat() {
     messages.value = [...messages.value, userMsg]
 
     try {
-      const res = await sendChat({
-        session_id: sessionId.value,
-        text: userText,
-        image: image || '',
-      })
-
-      const aiMsg: Message = {
-        id: generateMessageId(),
-        role: 'assistant',
-        text: res.response,
-        timestamp: Date.now(),
-      }
-      messages.value = [...messages.value, aiMsg]
-
-      aiStatus.value = 'speaking'
-      speak(res.response)
+      await _doChat(userText, image || '')
     } catch (e) {
+      const message = e instanceof Error ? e.message : '网络连接异常，请检查网络'
+
+      // session 过期（后端重启），自动重建后重试一次
+      if (message.includes('会话不存在') || message.includes('Session not found')) {
+        try {
+          await initSession()
+          await _doChat(userText, image || '')
+          return
+        } catch {
+          // 重试仍失败，继续报错
+        }
+      }
+
       aiStatus.value = 'error'
       const errorMsg: Message = {
         id: generateMessageId(),
         role: 'assistant',
-        text: e instanceof Error ? e.message : '网络连接异常，请检查网络',
+        text: message,
         timestamp: Date.now(),
       }
       messages.value = [...messages.value, errorMsg]
     }
+  }
+
+  async function _doChat(text: string, image: string): Promise<void> {
+    const res = await sendChat({
+      session_id: sessionId.value,
+      text,
+      image,
+    })
+
+    const aiMsg: Message = {
+      id: generateMessageId(),
+      role: 'assistant',
+      text: res.response,
+      timestamp: Date.now(),
+    }
+    messages.value = [...messages.value, aiMsg]
+
+    aiStatus.value = 'speaking'
+    speak(res.response)
   }
 
   let _stopCamera: (() => void) | null = null

@@ -16,9 +16,10 @@ def setup_function():
 class TestBuildMessages:
     def test_empty_history(self):
         result = chat_service._build_messages([], "hello", "imgdata")
-        assert len(result) == 1
-        assert result[0]["role"] == "user"
-        content = result[0]["content"]
+        assert len(result) == 2  # system + user
+        assert result[0]["role"] == "system"
+        assert result[1]["role"] == "user"
+        content = result[1]["content"]
         assert content[0]["type"] == "text"
         assert content[0]["text"] == "hello"
         assert content[1]["type"] == "image_url"
@@ -46,9 +47,9 @@ class TestBuildMessages:
 
     def test_no_image(self):
         result = chat_service._build_messages([], "hello", "")
-        assert len(result) == 1
-        assert len(result[0]["content"]) == 1
-        assert result[0]["content"][0]["type"] == "text"
+        assert len(result) == 2  # system + user
+        assert len(result[1]["content"]) == 1
+        assert result[1]["content"][0]["type"] == "text"
 
     def test_history_without_image(self):
         history = [
