@@ -16,6 +16,13 @@ def process_chat(session_id: str, user_text: str, user_image: str) -> str:
     return ai_response
 
 
+def _ensure_data_url(image: str) -> str:
+    """确保图片 URL 是完整的 data URL，避免重复添加前缀。"""
+    if image.startswith("data:image/"):
+        return image
+    return f"data:image/jpeg;base64,{image}"
+
+
 def _build_messages(
     history: list[DialogueRound],
     current_text: str,
@@ -31,7 +38,7 @@ def _build_messages(
         if round_.user_image:
             user_content.append({
                 "type": "image_url",
-                "image_url": {"url": f"data:image/jpeg;base64,{round_.user_image}"},
+                "image_url": {"url": _ensure_data_url(round_.user_image)},
             })
         messages.append({"role": "user", "content": user_content})
         messages.append({"role": "assistant", "content": round_.ai_response})
@@ -40,7 +47,7 @@ def _build_messages(
     if current_image:
         current_content.append({
             "type": "image_url",
-            "image_url": {"url": f"data:image/jpeg;base64,{current_image}"},
+            "image_url": {"url": _ensure_data_url(current_image)},
         })
     messages.append({"role": "user", "content": current_content})
 
